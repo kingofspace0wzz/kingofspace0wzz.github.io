@@ -3,6 +3,10 @@
 
     const publications = [
         {
+            selector: "#paper-swe-team-bench",
+            tags: ["Agentic Systems", "Human-Centric Agents", "Evaluation & Safety", "Multi-Agent"]
+        },
+        {
             selector: "#paper-cua-swe",
             tags: ["Computer-Use Agents", "VLM", "Multimodality", "Agentic Systems", "Evaluation & Safety"]
         },

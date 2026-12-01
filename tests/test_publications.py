@@ -32,6 +32,7 @@ class PublicationPageTests(unittest.TestCase):
 
     def test_review_status_badges(self):
         expected = {
+            "SWE-Team-Bench:": "Preprint 2026",
             "CUA-SWE:": "Preprint 2026",
             "CatchBench:": "Preprint 2026",
             "WeClawArena": "EMNLP 2026 (Findings)",
@@ -124,6 +125,15 @@ class PublicationPageTests(unittest.TestCase):
         )
 
     def test_recent_paper_links_and_anchor_ids(self):
+        swe_team_row, swe_team = self.publication("SWE-Team-Bench:")
+        self.assertEqual(swe_team.get("id"), "paper-swe-team-bench")
+        self.assertEqual(swe_team.get("href"), "https://arxiv.org/abs/2611.38759")
+        self.assertIsNotNone(
+            swe_team_row.select_one(
+                '.paper-links a[href="https://arxiv.org/abs/2611.38759"]'
+            )
+        )
+
         _, weclaw = self.publication("WeClawArena")
         self.assertEqual(weclaw.get("id"), "paper-weclawarena")
         self.assertEqual(weclaw.get("href"), "https://arxiv.org/abs/2608.03499")
@@ -181,6 +191,7 @@ class PublicationPageTests(unittest.TestCase):
 
         positions = {}
         for prefix in (
+            "SWE-Team-Bench:",
             "CUA-SWE:",
             "CatchBench:",
             "PRIME:",
