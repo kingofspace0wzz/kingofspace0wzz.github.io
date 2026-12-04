@@ -7,6 +7,14 @@
             tags: ["Agentic Systems", "Human-Centric Agents", "Evaluation & Safety", "Multi-Agent"]
         },
         {
+            selector: "#paper-physical-gaokao",
+            tags: ["Computer-Use Agents", "Embodied Agents", "VLM", "Multimodality", "Agentic Systems", "Evaluation & Safety"]
+        },
+        {
+            selector: "#paper-liveworldbench",
+            tags: ["Computer-Use Agents", "Embodied Agents", "VLM", "Multimodality", "Agentic Systems", "Evaluation & Safety"]
+        },
+        {
             selector: "#paper-cua-swe",
             tags: ["Computer-Use Agents", "VLM", "Multimodality", "Agentic Systems", "Evaluation & Safety"]
         },
