@@ -33,6 +33,8 @@ class PublicationPageTests(unittest.TestCase):
     def test_review_status_badges(self):
         expected = {
             "SWE-Team-Bench:": "Preprint 2026",
+            "Agents’ Physical Gaokao:": "Preprint 2026",
+            "LiveWorldBench:": "Preprint 2026",
             "CUA-SWE:": "Preprint 2026",
             "CatchBench:": "Preprint 2026",
             "WeClawArena": "EMNLP 2026 (Findings)",
@@ -192,6 +194,8 @@ class PublicationPageTests(unittest.TestCase):
         positions = {}
         for prefix in (
             "SWE-Team-Bench:",
+            "Agents’ Physical Gaokao:",
+            "LiveWorldBench:",
             "CUA-SWE:",
             "CatchBench:",
             "PRIME:",
@@ -212,6 +216,29 @@ class PublicationPageTests(unittest.TestCase):
             [positions[prefix] for prefix in positions],
             sorted(positions.values()),
         )
+
+    def test_project_links_stay_public(self):
+        # project pages are linked from their public homes, never from sub-pages of this site
+        for anchor in self.soup.find_all("a", href=True):
+            href = anchor["href"].rstrip("/")
+            if href.startswith("https://kingofspace0wzz.github.io"):
+                self.assertEqual(href, "https://kingofspace0wzz.github.io", anchor["href"])
+        expected = {
+            "Agents’ Physical Gaokao:": (
+                "https://agentfrontierlab.org/agents-physical-gaokao/",
+                "https://github.com/agentfrontier-ai/Agents-Gaokao",
+            ),
+            "LiveWorldBench:": (
+                "https://agentfrontierlab.org/LiveWorldBench/",
+                "https://github.com/agentfrontier-ai/LiveWorldBench",
+            ),
+        }
+        for title, (site, repo) in expected.items():
+            with self.subTest(title=title):
+                row, link = self.publication(title)
+                self.assertEqual(link.get("href"), site)
+                self.assertIsNotNone(row.select_one(f'.paper-links a[href="{site}"]'))
+                self.assertIsNotNone(row.select_one(f'.paper-links a[href="{repo}"]'))
 
 
 if __name__ == "__main__":
