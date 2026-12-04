@@ -734,6 +734,34 @@ h2 {
 
 .highlight-key + .rows { margin-top: 14px; }
 
+/* highlights: a fixed-height box that scrolls, with soft shadows where more is hidden */
+.highlight-list {
+    max-height: 472px;
+    padding: 0 22px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background:
+        linear-gradient(#fff 30%, rgba(255, 255, 255, 0)) center top,
+        linear-gradient(rgba(255, 255, 255, 0), #fff 70%) center bottom,
+        radial-gradient(farthest-side at 50% 0, rgba(13, 16, 20, 0.14), rgba(13, 16, 20, 0)) center top,
+        radial-gradient(farthest-side at 50% 100%, rgba(13, 16, 20, 0.14), rgba(13, 16, 20, 0)) center bottom;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-size: 100% 44px, 100% 44px, 100% 14px, 100% 14px;
+    background-attachment: local, local, scroll, scroll;
+    scrollbar-width: thin;
+    scrollbar-color: #C6CCD6 transparent;
+}
+
+.highlight-list:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.highlight-list .nrow:last-child { border-bottom: 0; }
+
 .kind {
     display: inline-flex;
     align-items: center;
@@ -1288,6 +1316,11 @@ footer a:hover { color: var(--ink); }
     }
 
     .nrow p { grid-column: 1 / -1; }
+
+    .highlight-list {
+        max-height: 440px;
+        padding: 0 16px;
+    }
 
     .close-in { padding: 36px 24px; }
 }

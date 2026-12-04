@@ -33,9 +33,9 @@ class PublicationPageTests(unittest.TestCase):
     def test_review_status_badges(self):
         expected = {
             "SWE-Team-Bench:": "Preprint 2026",
-            "Agents’ Physical Gaokao:": "Preprint 2026",
-            "LiveWorldBench:": "Preprint 2026",
-            "CUA-SWE:": "Preprint 2026",
+            "Agents’ Physical Gaokao:": "Technical Report 2026",
+            "LiveWorldBench:": "Technical Report 2026",
+            "CUA-SWE:": "Technical Report 2026",
             "CatchBench:": "Preprint 2026",
             "WeClawArena": "EMNLP 2026 (Findings)",
             "AgentSocialBench": "EMNLP 2026",
@@ -239,6 +239,18 @@ class PublicationPageTests(unittest.TestCase):
                 self.assertEqual(link.get("href"), site)
                 self.assertIsNotNone(row.select_one(f'.paper-links a[href="{site}"]'))
                 self.assertIsNotNone(row.select_one(f'.paper-links a[href="{repo}"]'))
+
+
+    def test_gsr_vlm_workshop_badges(self):
+        for title in ("Agents’ Physical Gaokao:", "LiveWorldBench:", "CUA-SWE:"):
+            with self.subTest(title=title):
+                row, _ = self.publication(title)
+                badges = row.find_all("span", class_="badge")
+                self.assertEqual(
+                    [normalize(b.get_text()) for b in badges],
+                    ["Technical Report 2026", "AAAI 2027 (GSR-VLM)"],
+                )
+                self.assertIn("#260090", badges[1].get("style", ""))
 
 
 if __name__ == "__main__":
